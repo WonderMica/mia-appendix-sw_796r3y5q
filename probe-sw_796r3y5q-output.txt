@@ -1,0 +1,21 @@
+constants: leeway=1000bps slippage=100bps spread=1bp resting=1,000,000 sats dust=1 sat
+dust/resting ratio = 0.00010000%
+mid0=25,000,000,000,000  initial floor ask-of(mid0)=22,500,000,000,000
+maker proceeds at mid0+1bp for resting: 2,500.250000 STX (2,500,250,000 uSTX)
+
+DIRECTION 1: raise floor at +20% peak, then mid returns to mid0
+  mid_peak=30,000,000,000,000  dust-place floor=27,000,000,000,000
+  pegged ask at mid0 with original floor: 25,002,500,000,000 (live)
+  pegged ask at mid0 with dust-raised floor: MAX_UINT (off)
+  maker sale at mid0+1bp: 2,500.250000 STX (2,500,250,000 uSTX)
+  router floor at mid0-1% after window: 2,475.000000 STX (2,475,000,000 uSTX)
+  difference if forced from maker to router floor: 25.250000 STX (25,250,000 uSTX)
+
+DIRECTION 2: lower floor after -20% crash
+  mid_crash=20,000,000,000,000  original floor=22,500,000,000,000
+  pegged ask at crash with original floor: MAX_UINT (off)
+  dust-place floor=18,000,000,000,000
+  pegged ask at crash with dust-lowered floor: 20,002,000,000,000 (live)
+  sale proceeds at crashed mid+1bp: 2,000.200000 STX (2,000,200,000 uSTX)
+  vs maker proceeds at original mid0+1bp: 2,500.250000 STX (2,500,250,000 uSTX)
+  shortfall vs waiting for recovery to mid0: 500.050000 STX (500,050,000 uSTX)
